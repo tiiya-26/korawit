@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Nineeeeeeee</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(-45deg,#e6f7ff,#cceeff,#b3e6ff,#d9f2ff);
+    background-size:400% 400%;
+    animation:gradientMove 18s ease infinite;
+    overflow-x:hidden;
+    text-align:center;
+    padding:40px 0;
+    color:#003366;
+}
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    color:#0077b6;
+    text-shadow:0 0 15px white;
+    font-size:32px;
+}
+
+.guide-text{
+    font-size:18px;
+    margin-bottom:25px;
+    animation:blink 1.5s infinite;
+}
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.6;}
+    100%{opacity:1;}
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    width:90%;
+    margin:auto;
+}
+.card{
+    position:relative;
+}
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:25px;
+    border:6px solid white;
+    box-shadow:0 0 25px #b3e6ff;
+    cursor:pointer;
+    transition:.4s;
+}
+.card img:hover{transform:scale(1.06);}
+
+.click-hint{
+    position:absolute;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    color:#0077b6;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:bold;
+    opacity:0;
+    transition:0.3s;
+}
+.card:hover .click-hint{
+    opacity:1;
+}
+
+.message{
+    display:none;
+    background:white;
+    padding:10px;
+    border-radius:20px;
+    margin-top:8px;
+    color:#0077b6;
+    font-weight:bold;
+}
+
+.flower{
+    position:fixed;
+    top:-10vh;
+    font-size:22px;
+    animation:fall linear forwards;
+}
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0);opacity:1;}
+    100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+#giftSection{display:none;margin-top:60px;}
+.gift-box{
+    width:120px;height:120px;margin:auto;
+    position:relative;cursor:pointer;
+    perspective:1000px;
+}
+.box{
+    width:100%;height:100%;
+    background:#b3e6ff;
+    border-radius:15px;
+}
+.lid{
+    width:120px;height:40px;
+    background:#80d4ff;
+    position:absolute;
+    top:-30px;
+    border-radius:15px;
+    transform-origin:bottom;
+    transition:1s;
+}
+.gift-box.open .lid{
+    transform:rotateX(120deg);
+}
+
+.secret-card{
+    display:none;
+    position:fixed;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 0 35px #b3e6ff;
+    font-size:22px;
+    color:#0077b6;
+    font-weight:bold;
+    z-index:999;
+}
+
+.confetti{
+    position:fixed;
+    width:10px;height:10px;
+    animation:confettiFall 3s linear forwards;
+}
+@keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0);}
+    100%{transform:translateY(100vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>👑 Congratulations Korawit 🤍🌹</h1>
+<p class="guide-text">✨ คลิกที่รูปเพื่อเปิดข้อความพิเศษ 💙</p>
+
+<div class="gallery">
+
+<div class="card" onclick="toggleMessage(this)">
+<img src="img1.jpg">
+<div class="click-hint">👑 คลิก</div>
+<div class="message">1. ยินดีด้วยนะ 🎉</div>
+</div>
+
+<div class="card" onclick="toggleMessage(this)">
+<img src="img2.jpg">
+<div class="click-hint">👑 คลิก</div>
+<div class="message">2. เรียนไหนเท่ห์หมด เรียนจบเท่ห์กว่า 👏</div>
+</div>
+
+<div class="card" onclick="toggleMessage(this)">
+<img src="img3.jpg">
+<div class="click-hint">👑 คลิก</div>
+<div class="message">3. เริ่ดว่ะนายยยย 😎</div>
+</div>
+
+<div class="card" onclick="toggleMessage(this)">
+<img src="img4.jpg">
+<div class="click-hint">👑 คลิก</div>
+<div class="message">4. เส้นทางใหม่กำลังรออยู่ ✨</div>
+</div>
+
+<div class="card" onclick="toggleMessage(this)">
+<img src="img5.jpg">
+<div class="click-hint">👑 คลิก</div>
+<div class="message">5. ขอให้สำเร็จทุกอย่าง 💙</div>
+</div>
+
+<div class="card" onclick="toggleMessage(this)">
+<img src="img6.jpg">
+<div class="click-hint">👑 คลิก</div>
+<div class="message">6. ภูมิใจในตัวเธอ 👑</div>
+</div>
+
+</div>
+
+<div id="giftSection">
+<div class="gift-box" onclick="openGift()">
+<div class="lid"></div>
+<div class="box"></div>
+</div>
+<p style="font-weight:bold;">🎁 คลิกเพื่อเปิดของขวัญ</p>
+</div>
+
+<div id="passwordSection" style="display:none;margin-top:20px;">
+<input type="password" id="secretInput" placeholder="ใส่รหัสผ่าน 🤍"
+style="padding:10px;border-radius:20px;border:none;text-align:center;">
+<button onclick="checkPassword()"
+style="padding:10px 20px;border:none;border-radius:20px;background:#80d4ff;color:#003366;">
+ปลดล็อก
+</button>
+</div>
+
+<div id="secretCard" class="secret-card">
+👑🤍 กอระวิดดดดดด 💙<br><br>
+แกเก่งมากกกกกกกกกก ✨<br>
+ขอให้ทุกเส้นทางเต็มไปด้วยความสำเร็จ 🌟<br><br>
+<button onclick="closeCard()">ปิด</button>
+</div>
+
+<!-- 🎵 เพลง -->
+<audio id="bgmusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// 🎵 เล่นเพลงหลังคลิกครั้งแรก
+document.addEventListener("click", function () {
+    const music = document.getElementById("bgmusic");
+    music.volume = 0.6;
+    music.play().catch(()=>{});
+}, { once: true });
+
+function createFlower(){
+let flower=document.createElement("div");
+flower.className="flower";
+flower.innerText="🤍";
+flower.style.left=Math.random()*100+"vw";
+flower.style.fontSize=(Math.random()*20+15)+"px";
+flower.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(flower);
+setTimeout(()=>flower.remove(),10000);
+}
+setInterval(createFlower,300);
+
+let clicked=new Set();
+function toggleMessage(card){
+let msg=card.querySelector(".message");
+msg.style.display=msg.style.display==="block"?"none":"block";
+clicked.add(card);
+if(clicked.size===6){
+document.getElementById("giftSection").style.display="block";
+}
+}
+
+function openGift(){
+document.querySelector(".gift-box").classList.add("open");
+setTimeout(()=>{
+document.getElementById("passwordSection").style.display="block";
+},1000);
+}
+
+function checkPassword(){
+let input=document.getElementById("secretInput").value;
+if(input==="korawit"){
+document.getElementById("secretCard").style.display="block";
+confettiBlast();
+}else{
+alert("รหัสไม่ถูกต้อง 👀");
+}
+}
+
+function closeCard(){
+document.getElementById("secretCard").style.display="none";
+}
+
+function confettiBlast(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+c.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+</script>
+
+</body>
+</html>
